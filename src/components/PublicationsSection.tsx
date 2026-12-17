@@ -253,7 +253,7 @@ const PublicationsSection = () => {
             // Normalize fields for both S2 and fallback
             const title = publication.title;
             const authors =
-              'authors' in publication
+              Array.isArray(publication.authors)
                 ? (publication.authors as S2Author[]).map(a => a.name).join(', ')
                 : publication.authors;
 
